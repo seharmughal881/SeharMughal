@@ -4,9 +4,14 @@ import { motion, AnimatePresence } from "framer-motion";
 import { FiX } from "react-icons/fi";
 import emailjs from "@emailjs/browser";
 
-const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+// EmailJS IDs are public by design: they ship to every visitor's browser in the
+// JS bundle, so they are not secrets. Abuse protection comes from the allowed
+// origins / rate limits set in the EmailJS dashboard. Defaults here make the form
+// work on any host (Vercel, GitHub Pages) with no extra setup; VITE_EMAILJS_*
+// env vars still override them if set.
+const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_cx7ifsc";
+const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_2lw7xcz";
+const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "zWJ-O_krKiPi_KCow";
 
 const inputClass =
   "w-full px-4 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500";

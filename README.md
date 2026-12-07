@@ -6,11 +6,13 @@ Personal portfolio built with React 18, Vite, Tailwind CSS, GSAP (ScrollTrigger)
 
 ```bash
 npm install
-cp .env.example .env   # then fill in your EmailJS IDs
+cp .env.example .env   # optional: override the EmailJS IDs
 npm run dev
 ```
 
-### Environment variables
+### Environment variables (optional)
+
+The contact form has the EmailJS IDs built in as defaults, so it works on any host (Vercel, GitHub Pages) with no setup. Set these only to point the form at a different EmailJS account:
 
 | Variable | Where to find it |
 | --- | --- |
@@ -18,7 +20,7 @@ npm run dev
 | `VITE_EMAILJS_TEMPLATE_ID` | EmailJS dashboard → Email Templates |
 | `VITE_EMAILJS_PUBLIC_KEY` | EmailJS dashboard → Account → API keys |
 
-The public key ships to the browser by design. In the EmailJS dashboard, restrict allowed origins to your site's domain and enable rate limiting to prevent abuse.
+These IDs are not secrets: they ship to the browser by design. In the EmailJS dashboard, restrict allowed origins to your site's domain and enable rate limiting to prevent abuse.
 
 ## Scripts
 
