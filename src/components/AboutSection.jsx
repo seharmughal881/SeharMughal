@@ -159,7 +159,7 @@ const AboutSection = () => {
   return (
     <section
       ref={sectionRef}
-      className="min-h-[130vh] relative overflow-hidden bg-gradient-to-b from-black to-[#9a74cf50]"
+      className="min-h-[130vh] relative overflow-hidden bg-gradient-to-b from-violet-50 to-violet-200 dark:from-black dark:to-[#9a74cf50]"
     >
       {/* Stars */}
       <div className="absolute inset-0 overflow-hidden">
@@ -167,11 +167,10 @@ const AboutSection = () => {
           <div
             ref={addToStars}
             key={`star-${i}`}
-            className="absolute rounded-full"
+            className="absolute rounded-full bg-violet-400 dark:bg-white"
             style={{
               width: `${10 + i * 3}px`,
               height: `${10 + i * 3}px`,
-              backgroundColor: "white",
               opacity: 0.2 + Math.random() * 0.4,
               top: `${Math.random() * 100}%`,
               left: `${Math.random() * 100}%`,
@@ -184,7 +183,7 @@ const AboutSection = () => {
       <div className="container mx-auto px-4 flex flex-col items-center justify-center">
         <h1
           ref={titleRef}
-          className="text-3xl md:text-5xl font-bold text-center text-white opacity-0 mt-24"
+          className="text-3xl md:text-5xl font-bold text-center text-gray-900 dark:text-white opacity-0 mt-24"
         >
           About Me
         </h1>
@@ -195,7 +194,7 @@ const AboutSection = () => {
         ref={introRef}
         className="mt-16 w-full flex md:flex-row flex-col justify-between lg:px-24 px-9 items-center opacity-0"
       >
-        <h3 className="text-sm md:text-2xl text-purple-200 z-50 lg:max-w-[45rem] max-w-[27rem] tracking-wider">
+        <h3 className="text-sm md:text-2xl text-violet-950 dark:text-purple-200 z-50 lg:max-w-[45rem] max-w-[27rem] tracking-wider">
           Hi, I’m Sehar. I am a MERN Stack Developer focused on creating fast,
           powerful, and visually appealing websites. I assist companies in
           building a strong online presence by using clear, effective coding and
@@ -205,7 +204,7 @@ const AboutSection = () => {
         </h3>
 
         <img
-          className="lg:h-[30rem] md:h-[15rem] h-[20rem] mix-blend-lighten mt-8 md:mt-0"
+          className="lg:h-[30rem] md:h-[15rem] h-[20rem] mix-blend-multiply dark:mix-blend-lighten mt-8 md:mt-0"
           src={`${import.meta.env.BASE_URL}images/image.png`}
           alt="Sehar Mughal"
         />

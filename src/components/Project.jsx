@@ -128,8 +128,7 @@ function ProjectCard({ index, name, description, tags, image, sourceCodeLink, Li
         glareMaxOpacity={0.45}
         scale={1.05}
         transitionSpeed={450}
-        className="w-full rounded-2xl p-5 sm:w-[300px] shadow-lg hover:shadow-xl transition"
-        style={{ backgroundColor: "#291F38" }}
+        className="w-full rounded-2xl p-5 sm:w-[300px] shadow-lg hover:shadow-xl transition bg-white shadow-violet-200/60 dark:bg-[#291F38] dark:shadow-black/40"
       >
         <div className="relative h-[230px] w-full">
           {hasLiveLink ? (
@@ -155,8 +154,8 @@ function ProjectCard({ index, name, description, tags, image, sourceCodeLink, Li
         </div>
 
         <div className="mt-5">
-          <h3 className="text-xl font-bold text-white">{name}</h3>
-          <p className="text-gray-400 mt-2 text-sm">{description}</p>
+          <h3 className="text-xl font-bold text-gray-900 dark:text-white">{name}</h3>
+          <p className="text-gray-600 dark:text-gray-400 mt-2 text-sm">{description}</p>
         </div>
 
         <div className="mt-4 flex flex-wrap gap-2">
@@ -187,7 +186,7 @@ export default function ProjectsPage() {
     </motion.h2>
   <motion.p
   variants={fadeIn("", "", 0.1, 1)}
-  className="mt-6 max-w-3xl text-[16px] leading-[28px] text-gray-200 tracking-wide bg-gradient-to-r from-[#1a1a1a] to-[#0f0f0f] p-5 rounded-xl  shadow-lg hover:shadow-xl transition duration-300"
+  className="mt-6 max-w-3xl text-[16px] leading-[28px] text-gray-700 bg-white dark:text-gray-200 tracking-wide dark:bg-gradient-to-r dark:from-[#1a1a1a] dark:to-[#0f0f0f] p-5 rounded-xl  shadow-lg hover:shadow-xl transition duration-300"
 >
   Following projects showcase my skills and experience through real-world examples of my work.
   Each project is briefly described with links to code repositories and live demos.

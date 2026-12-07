@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { FiGithub, FiLinkedin, FiInstagram, FiMenu, FiX } from "react-icons/fi";
 import ContactModal from "./ContactModal";
+import ThemeToggle from "../theme/ThemeToggle";
 
 const NAV_ITEMS = [
   { name: "Home", href: "#home" },
@@ -44,7 +45,7 @@ const Header = () => {
     // stickiness never shifts page content.
     <header
       className={`w-full z-50 top-0 left-0 transition-all duration-300 ${
-        isSticky ? "fixed bg-nav/80 backdrop-blur-md shadow-md" : "absolute"
+        isSticky ? "fixed bg-white/80 dark:bg-nav/80 backdrop-blur-md shadow-md" : "absolute"
       }`}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 md:h-20">
@@ -55,10 +56,10 @@ const Header = () => {
           transition={{ type: "spring", stiffness: 100, damping: 25, delay: 0.3 }}
           className="flex items-center"
         >
-          <div className="h-10 w-10 rounded-xl bg-gradient-to-r from-gray-500 to-gray-100 flex items-center justify-center text-purple-600 font-bold text-lg mr-3">
+          <div className="h-10 w-10 rounded-xl bg-gradient-to-r from-violet-600 to-purple-400 dark:from-gray-500 dark:to-gray-100 flex items-center justify-center text-white dark:text-purple-600 font-bold text-lg mr-3">
             S
           </div>
-          <span className="text-xl font-bold bg-gradient-to-r from-gray-300 to-gray-100 bg-clip-text text-transparent">
+          <span className="text-xl font-bold bg-gradient-to-r from-violet-800 to-purple-500 dark:from-gray-300 dark:to-gray-100 bg-clip-text text-transparent">
             Sehar_CodeCraft
           </span>
         </motion.div>
@@ -73,7 +74,7 @@ const Header = () => {
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ type: "spring", stiffness: 100, damping: 20, delay: 0.7 + index * 0.2 }}
-              className="relative text-gray-200 hover:text-violet-400 font-medium transition-colors duration-300 group"
+              className="relative text-gray-800 hover:text-violet-600 dark:text-gray-200 dark:hover:text-violet-400 font-medium transition-colors duration-300 group"
             >
               {item.name}
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-violet-600 group-hover:w-full transition-all duration-300"></span>
@@ -82,7 +83,7 @@ const Header = () => {
         </nav>
 
         {/* Social Icons + Hire Me (lg+) */}
-        <div className="hidden lg:flex items-center space-x-4 colors">
+        <div className="hidden lg:flex items-center space-x-4">
           {SOCIALS.map(({ label, href, Icon }) => (
             <motion.a
               key={label}
@@ -93,43 +94,46 @@ const Header = () => {
               initial={{ opacity: 0, scale: 0.5 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 1.3 }}
-              className="text-gray-300 hover:text-violet-400 transition-colors duration-300"
+              className="text-gray-700 hover:text-violet-600 dark:text-gray-300 dark:hover:text-violet-400 transition-colors duration-300"
             >
               <Icon className="w-5 h-5" />
             </motion.a>
           ))}
+
+          <ThemeToggle />
 
           <motion.button
             onClick={() => setContactFormOpen(true)}
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 1.6, type: "spring", stiffness: 100, damping: 15 }}
-            className="ml-4 px-4 py-2 rounded-xl bg-gradient-to-r from-gray-400 to-gray-100 text-violet-700 font-bold hover:from-violet-700 hover:to-purple-700 hover:text-white transition-all duration-500"
+            className="ml-4 px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-purple-500 text-white dark:from-gray-400 dark:to-gray-100 dark:text-violet-700 font-bold hover:from-violet-700 hover:to-purple-700 hover:text-white transition-all duration-500"
           >
             Hire Me
           </motion.button>
         </div>
 
         {/* Mobile menu button */}
-        <div className="flex lg:hidden items-center">
+        <div className="flex lg:hidden items-center gap-4">
+          <ThemeToggle />
           <motion.button
             whileTap={{ scale: 0.7 }}
             onClick={toggleMenu}
             aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
-            className="text-gray-300"
+            className="text-gray-800 dark:text-gray-300"
           >
             {isOpen ? <FiX className="h-6 w-6" /> : <FiMenu className="h-6 w-6" />}
           </motion.button>
         </div>
       </div>
 
-      {/* Mobile menu — always dark so text stays readable in light-mode OS */}
+      {/* Mobile menu */}
       <motion.div
         initial={false}
         animate={{ opacity: isOpen ? 1 : 0, height: isOpen ? "auto" : 0 }}
         transition={{ duration: 0.5 }}
-        className="lg:hidden overflow-hidden bg-gray-900 shadow-lg"
+        className="lg:hidden overflow-hidden bg-white dark:bg-gray-900 shadow-lg"
         aria-hidden={!isOpen}
       >
         <div className="px-4 py-5 space-y-5">
@@ -143,14 +147,14 @@ const Header = () => {
                   handleNavClick(item)(e);
                   setIsOpen(false);
                 }}
-                className="text-gray-300 font-medium py-2"
+                className="text-gray-800 dark:text-gray-300 font-medium py-2"
               >
                 {item.name}
               </a>
             ))}
           </nav>
 
-          <div className="pt-4 border-t border-gray-700">
+          <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
             <div className="flex space-x-5">
               {SOCIALS.map(({ label, href, Icon }) => (
                 <a
@@ -161,7 +165,7 @@ const Header = () => {
                   aria-label={label}
                   tabIndex={isOpen ? 0 : -1}
                 >
-                  <Icon className="h-5 w-5 text-gray-300" />
+                  <Icon className="h-5 w-5 text-gray-700 dark:text-gray-300" />
                 </a>
               ))}
             </div>
@@ -172,7 +176,7 @@ const Header = () => {
                 setIsOpen(false);
                 setContactFormOpen(true);
               }}
-              className="mt-4 block w-full px-4 py-2 rounded-lg bg-gradient-to-r from-violet-600 to-violet-400 font-bold"
+              className="mt-4 block w-full px-4 py-2 rounded-lg bg-gradient-to-r from-violet-600 to-violet-400 text-white font-bold"
             >
               Contact Me
             </button>

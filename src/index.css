@@ -22,25 +22,8 @@
 
 html {
   scroll-behavior: smooth;
-  color: white !important;
   text-decoration: none;
-  
 }
-
-nav a , .colors a{
-   -webkit-text-fill-color: white !important; /* Chrome, Safari */
-  -moz-text-fill-color: white !important;    /* Firefox */
-  color: white;
-}
-
-nav a:hover {
-  color: #a78bfa !important; /* Tailwind violet-400 */
-  -webkit-text-fill-color: #a78bfa !important;
-  -moz-text-fill-color: #a78bfa !important;}
-
-
-
-
 
 body {
   overflow-x: hidden;
@@ -49,6 +32,12 @@ body {
   padding: 0;
   width: 100%;
   position: relative;
+  background-color: #f5f3ff; /* violet-50 */
+  color: #111827; /* gray-900 */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html.dark body {
   background-color: black;
   color: white;
 }

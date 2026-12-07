@@ -8,6 +8,7 @@ import heapware from "../assets/heapware-logo.webp";
 import codlinx from "../assets/codlinx-icon.png";
 import ideoversity from "../assets/ideoversity-logo.png";
 import musasoft from "../assets/musasoft-icon.jpg";
+import { useTheme } from "../theme/ThemeContext";
 
 // ========== Experience Data ==========
 // Newest first (by start date). Source: LinkedIn profile.
@@ -87,14 +88,16 @@ const ExperienceCard = ({
   iconBg,
   date,
   points,
+  isDark,
 }) => {
   return (
     <VerticalTimelineElement
-      contentStyle={{
-        background: "#1d1836",
-        color: "#fff",
-      }}
-      contentArrowStyle={{ borderRight: "7px solid #232631" }}
+      contentStyle={
+        isDark
+          ? { background: "#1d1836", color: "#fff" }
+          : { background: "#ffffff", color: "#111827", boxShadow: "0 4px 20px rgba(124, 58, 237, 0.12)" }
+      }
+      contentArrowStyle={{ borderRight: `7px solid ${isDark ? "#232631" : "#ffffff"}` }}
       date={date}
       iconStyle={{ background: iconBg }}
       icon={
@@ -114,18 +117,18 @@ const ExperienceCard = ({
       }
     >
       <div>
-        <h3 className="text-[20px] font-bold text-white">{title}</h3>
-        <p className="text-purple-200 text-[14px] font-semibold m-0">
+        <h3 className="text-[20px] font-bold text-gray-900 dark:text-white">{title}</h3>
+        <p className="text-violet-700 dark:text-purple-200 text-[14px] font-semibold m-0">
           {companyName}
         </p>
-        {meta && <div className="text-gray-400 text-[13px] mt-1">{meta}</div>}
+        {meta && <div className="text-gray-500 dark:text-gray-400 text-[13px] mt-1">{meta}</div>}
       </div>
 
       <ul className="ml-5 mt-5 list-disc space-y-2">
         {points.map((point, index) => (
           <li
             key={index}
-            className="text-gray-300 text-[13px] tracking-wider"
+            className="text-gray-600 dark:text-gray-300 text-[13px] tracking-wider"
           >
             {point}
           </li>
@@ -137,15 +140,17 @@ const ExperienceCard = ({
 
 // ========== Main Experience Component ==========
 export default function Experience() {
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
   return (
-    <div className="text-white p-10 mt-20">
+    <div className="text-gray-900 dark:text-white p-10 mt-20">
       <h1 className="text-6xl font-bold text-left mb-10">
         Work Experience
       </h1>
 
-      <VerticalTimeline>
+      <VerticalTimeline lineColor={isDark ? "#ffffff" : "#c4b5fd"}>
         {experiences.map((experience, index) => (
-          <ExperienceCard key={index} {...experience} />
+          <ExperienceCard key={index} {...experience} isDark={isDark} />
         ))}
       </VerticalTimeline>
     </div>

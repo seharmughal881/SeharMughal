@@ -16,7 +16,7 @@ const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "9MnOmAFz38TBXYnnW
 const TO_EMAIL = "seharmughal881@gmail.com";
 
 const inputClass =
-  "w-full px-4 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500";
+  "w-full px-4 py-2 border rounded-lg border-gray-300 bg-gray-50 text-gray-900 placeholder-gray-400 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -130,7 +130,7 @@ export default function ContactModal({ open, onClose }) {
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.8, opacity: 0, y: 30 }}
             transition={{ type: "spring", damping: 30, stiffness: 200 }}
-            className="bg-gray-800 text-white rounded-xl shadow-xl w-full max-w-md p-6"
+            className="bg-white text-gray-900 dark:bg-gray-800 dark:text-white rounded-xl shadow-xl w-full max-w-md p-6"
             onClick={(e) => e.stopPropagation()}
           >
             {status === "success" ? (
@@ -138,17 +138,17 @@ export default function ContactModal({ open, onClose }) {
             ) : (
             <>
             <div className="flex justify-between items-center mb-4">
-              <h2 id="contact-modal-title" className="text-2xl font-bold text-gray-100">
+              <h2 id="contact-modal-title" className="text-2xl font-bold text-gray-900 dark:text-gray-100">
                 Get In Touch
               </h2>
               <button onClick={onClose} aria-label="Close contact form">
-                <FiX className="w-5 h-5 text-gray-300" />
+                <FiX className="w-5 h-5 text-gray-500 dark:text-gray-300" />
               </button>
             </div>
 
             <form ref={formRef} onSubmit={sendEmail} noValidate className="space-y-4">
               <div>
-                <label htmlFor="contact-name" className="block text-sm font-medium text-gray-300 mb-1">
+                <label htmlFor="contact-name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                   Name
                 </label>
                 <input
@@ -166,7 +166,7 @@ export default function ContactModal({ open, onClose }) {
               </div>
 
               <div>
-                <label htmlFor="contact-email" className="block text-sm font-medium text-gray-300 mb-1">
+                <label htmlFor="contact-email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                   Email
                 </label>
                 <input
@@ -183,7 +183,7 @@ export default function ContactModal({ open, onClose }) {
               </div>
 
               <div>
-                <label htmlFor="contact-message" className="block text-sm font-medium text-gray-300 mb-1">
+                <label htmlFor="contact-message" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                   Message
                 </label>
                 <textarea
@@ -200,7 +200,7 @@ export default function ContactModal({ open, onClose }) {
               </div>
 
               {status === "error" && (
-                <p className="text-sm text-red-400" role="alert">
+                <p className="text-sm text-red-600 dark:text-red-400" role="alert">
                   {errorMessage}
                 </p>
               )}
@@ -210,7 +210,7 @@ export default function ContactModal({ open, onClose }) {
                 disabled={status === "sending"}
                 whileHover={status === "sending" ? undefined : { scale: 1.03 }}
                 whileTap={status === "sending" ? undefined : { scale: 0.97 }}
-                className="w-full px-4 py-2 bg-gradient-to-r from-violet-600 to-violet-400 hover:from-violet-700 hover:to-purple-700 transition-all duration-300 rounded-lg shadow-md hover:shadow-lg hover:shadow-violet-600/35 disabled:opacity-60"
+                className="w-full px-4 py-2 bg-gradient-to-r from-violet-600 to-violet-400 hover:from-violet-700 hover:to-purple-700 transition-all duration-300 rounded-lg text-white shadow-md hover:shadow-lg hover:shadow-violet-600/35 disabled:opacity-60"
               >
                 {status === "sending" ? "Sending…" : "Send Message"}
               </motion.button>
@@ -227,7 +227,7 @@ export default function ContactModal({ open, onClose }) {
 
 function FieldError({ id, message }) {
   return (
-    <p id={id} className="mt-1 min-h-[1.25rem] text-sm text-red-400" aria-live="polite">
+    <p id={id} className="mt-1 min-h-[1.25rem] text-sm text-red-600 dark:text-red-400" aria-live="polite">
       {message || ""}
     </p>
   );
@@ -237,7 +237,7 @@ function SuccessView({ name, onClose }) {
   return (
     <div className="relative flex flex-col items-center text-center py-4">
       <button onClick={onClose} aria-label="Close" className="absolute right-0 top-0">
-        <FiX className="w-5 h-5 text-gray-300" />
+        <FiX className="w-5 h-5 text-gray-500 dark:text-gray-300" />
       </button>
 
       <div className="relative mb-6 mt-2">
@@ -262,7 +262,7 @@ function SuccessView({ name, onClose }) {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.25 }}
-        className="text-2xl font-bold bg-gradient-to-r from-violet-300 to-pink-300 bg-clip-text text-transparent"
+        className="text-2xl font-bold bg-gradient-to-r from-violet-600 to-pink-500 dark:from-violet-300 dark:to-pink-300 bg-clip-text text-transparent"
       >
         Thank you{name ? `, ${name}` : ""}!
       </motion.h2>
@@ -271,7 +271,7 @@ function SuccessView({ name, onClose }) {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4 }}
-        className="mt-3 text-gray-300 leading-relaxed"
+        className="mt-3 text-gray-600 dark:text-gray-300 leading-relaxed"
       >
         Your message has been sent successfully.
         <br />
@@ -285,7 +285,7 @@ function SuccessView({ name, onClose }) {
         whileHover={{ scale: 1.03 }}
         whileTap={{ scale: 0.97 }}
         onClick={onClose}
-        className="mt-6 w-full px-4 py-2 bg-gradient-to-r from-violet-600 to-violet-400 rounded-lg shadow-md hover:shadow-lg hover:shadow-violet-600/35"
+        className="mt-6 w-full px-4 py-2 bg-gradient-to-r from-violet-600 to-violet-400 rounded-lg text-white shadow-md hover:shadow-lg hover:shadow-violet-600/35"
       >
         Close
       </motion.button>

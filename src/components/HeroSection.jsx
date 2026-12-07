@@ -21,7 +21,7 @@ const HeroSection = () => {
   })
 
   return (
-    <section className="h-screen bg-gradient-to-b from-violet-900 to-black
+    <section className="h-screen bg-gradient-to-b from-violet-200 to-violet-50 dark:from-violet-900 dark:to-black
     flex xl:flex-row flex-col-reverse items-center justify-between lg:px-24 px-10 relative overflow-hidden">
 
       {/* Left Section */}
@@ -36,7 +36,7 @@ const HeroSection = () => {
             delay: 1.3,
             duration: 0.1
           }}
-          className="text-5xl md:text-4xl lg:text-6xl font-bold z-10 mb-6 mt-9 leading-tight"
+          className="text-gray-900 dark:text-white text-5xl md:text-4xl lg:text-6xl font-bold z-10 mb-6 mt-9 leading-tight"
         >
           {/* Building stays fixed above */}
           <span className="block">Building</span>
@@ -66,7 +66,7 @@ const HeroSection = () => {
             delay: 1.8,
             duration: 1.5
           }}
-          className='text-xl lg:text-2xl text-purple-200 max-w-2xl'
+          className='text-xl lg:text-2xl text-violet-900 dark:text-purple-200 max-w-2xl'
         >
           {/* I deliver robust, production-ready websites and web apps with speed and precision.
           Every project is backed by clean code, clear communication, and a commitment to getting it done, on time everytime. */}

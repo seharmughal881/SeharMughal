@@ -77,7 +77,7 @@ function ContactSection() {
   return (
     <section
       ref={sectionRef}
-      className="flex items-center justify-center bg-black relative"
+      className="flex items-center justify-center bg-violet-50 dark:bg-black relative"
     >
       {/* Circle */}
       <div
@@ -114,7 +114,7 @@ function ContactSection() {
           {/* ✅ Let's Contact Button */}
           <button
             onClick={openContactForm}
-            className="px-10 py-2 rounded-xl bg-black hover:bg-white hover:text-black transition-all duration-500 scale-[0.1] absolute sm:mt-9 mt-9 text-nowrap"
+            className="px-10 py-2 rounded-xl bg-black text-white hover:bg-white hover:text-black transition-all duration-500 scale-[0.1] absolute sm:mt-9 mt-9 text-nowrap"
           >
             Let's Contact
           </button>

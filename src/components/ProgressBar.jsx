@@ -43,7 +43,7 @@ const ProgressBar = () => {
   }, []);
 
   return (
-    <div className="fixed top-0 left-0 w-full h-[5px] bg-gray-800 z-50">
+    <div className="fixed top-0 left-0 w-full h-[5px] bg-violet-100 dark:bg-gray-800 z-50">
       <div ref={progressFillRef} className="h-full bg-[#C54BBC]" style={{ width: "0%" }} />
     </div>
   );
