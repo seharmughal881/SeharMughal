@@ -82,9 +82,22 @@ export default function ContactModal({ open, onClose }) {
 
     setStatus("sending");
     try {
-      await emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, formRef.current, {
-        publicKey: PUBLIC_KEY,
-      });
+      const form = formRef.current;
+      const name = form.from_name.value.trim();
+      const email = form.reply_to.value.trim();
+      // Send each value under the common variable names, so the EmailJS
+      // template works whether it uses {{name}}/{{email}} (EmailJS's default
+      // "Contact Us" template) or {{from_name}}/{{reply_to}}.
+      const params = {
+        name,
+        from_name: name,
+        email,
+        reply_to: email,
+        message: form.message.value.trim(),
+        to_email: TO_EMAIL,
+        time: new Date().toLocaleString(),
+      };
+      await emailjs.send(SERVICE_ID, TEMPLATE_ID, params, { publicKey: PUBLIC_KEY });
       formRef.current.reset();
       setStatus("idle");
       alert("Message sent successfully!");
@@ -130,7 +143,6 @@ export default function ContactModal({ open, onClose }) {
             </div>
 
             <form ref={formRef} onSubmit={sendEmail} noValidate className="space-y-4">
-              <input type="hidden" name="to_email" value={TO_EMAIL} />
               <div>
                 <label htmlFor="contact-name" className="block text-sm font-medium text-gray-300 mb-1">
                   Name
