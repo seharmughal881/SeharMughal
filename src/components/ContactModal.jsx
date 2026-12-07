@@ -9,9 +9,11 @@ import emailjs from "@emailjs/browser";
 // origins / rate limits set in the EmailJS dashboard. Defaults here make the form
 // work on any host (Vercel, GitHub Pages) with no extra setup; VITE_EMAILJS_*
 // env vars still override them if set.
-const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_cx7ifsc";
-const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_2lw7xcz";
-const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "zWJ-O_krKiPi_KCow";
+const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_x6s7e8ha";
+const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_70krg3o";
+const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "9MnOmAFz38TBXYnnW";
+// Inbox that receives contact-form messages (sent as the {{to_email}} template variable).
+const TO_EMAIL = "seharmughal881@gmail.com";
 
 const inputClass =
   "w-full px-4 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500";
@@ -128,6 +130,7 @@ export default function ContactModal({ open, onClose }) {
             </div>
 
             <form ref={formRef} onSubmit={sendEmail} noValidate className="space-y-4">
+              <input type="hidden" name="to_email" value={TO_EMAIL} />
               <div>
                 <label htmlFor="contact-name" className="block text-sm font-medium text-gray-300 mb-1">
                   Name
