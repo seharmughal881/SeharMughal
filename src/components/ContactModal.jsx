@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiX } from "react-icons/fi";
+import { FiX, FiCheck } from "react-icons/fi";
 import emailjs from "@emailjs/browser";
 
 // EmailJS IDs are public by design: they ship to every visitor's browser in the
@@ -41,7 +41,8 @@ function describeEmailError(error) {
 
 export default function ContactModal({ open, onClose }) {
   const formRef = useRef(null);
-  const [status, setStatus] = useState("idle"); // idle | sending | error
+  const [status, setStatus] = useState("idle"); // idle | sending | error | success
+  const [sentName, setSentName] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
 
@@ -99,9 +100,8 @@ export default function ContactModal({ open, onClose }) {
       };
       await emailjs.send(SERVICE_ID, TEMPLATE_ID, params, { publicKey: PUBLIC_KEY });
       formRef.current.reset();
-      setStatus("idle");
-      alert("Message sent successfully!");
-      onClose();
+      setSentName(name.split(" ")[0]);
+      setStatus("success");
     } catch (error) {
       console.error("EmailJS error:", error);
       setErrorMessage(describeEmailError(error));
@@ -133,6 +133,10 @@ export default function ContactModal({ open, onClose }) {
             className="bg-gray-800 text-white rounded-xl shadow-xl w-full max-w-md p-6"
             onClick={(e) => e.stopPropagation()}
           >
+            {status === "success" ? (
+              <SuccessView name={sentName} onClose={onClose} />
+            ) : (
+            <>
             <div className="flex justify-between items-center mb-4">
               <h2 id="contact-modal-title" className="text-2xl font-bold text-gray-100">
                 Get In Touch
@@ -211,6 +215,8 @@ export default function ContactModal({ open, onClose }) {
                 {status === "sending" ? "Sending…" : "Send Message"}
               </motion.button>
             </form>
+            </>
+            )}
           </motion.div>
         </motion.div>
       )}
@@ -224,5 +230,65 @@ function FieldError({ id, message }) {
     <p id={id} className="mt-1 min-h-[1.25rem] text-sm text-red-400" aria-live="polite">
       {message || ""}
     </p>
+  );
+}
+
+function SuccessView({ name, onClose }) {
+  return (
+    <div className="relative flex flex-col items-center text-center py-4">
+      <button onClick={onClose} aria-label="Close" className="absolute right-0 top-0">
+        <FiX className="w-5 h-5 text-gray-300" />
+      </button>
+
+      <div className="relative mb-6 mt-2">
+        <motion.span
+          className="absolute inset-0 rounded-full bg-violet-500/40"
+          initial={{ scale: 1, opacity: 0.6 }}
+          animate={{ scale: 1.8, opacity: 0 }}
+          transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut" }}
+        />
+        <motion.div
+          initial={{ scale: 0, rotate: -90 }}
+          animate={{ scale: 1, rotate: 0 }}
+          transition={{ type: "spring", stiffness: 200, damping: 12 }}
+          className="relative h-20 w-20 rounded-full bg-gradient-to-br from-violet-600 to-pink-500 flex items-center justify-center shadow-lg shadow-violet-600/40"
+        >
+          <FiCheck className="w-10 h-10 text-white" strokeWidth={3} />
+        </motion.div>
+      </div>
+
+      <motion.h2
+        id="contact-modal-title"
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.25 }}
+        className="text-2xl font-bold bg-gradient-to-r from-violet-300 to-pink-300 bg-clip-text text-transparent"
+      >
+        Thank you{name ? `, ${name}` : ""}!
+      </motion.h2>
+
+      <motion.p
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.4 }}
+        className="mt-3 text-gray-300 leading-relaxed"
+      >
+        Your message has been sent successfully.
+        <br />
+        I&apos;ll get back to you as soon as possible.
+      </motion.p>
+
+      <motion.button
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.55 }}
+        whileHover={{ scale: 1.03 }}
+        whileTap={{ scale: 0.97 }}
+        onClick={onClose}
+        className="mt-6 w-full px-4 py-2 bg-gradient-to-r from-violet-600 to-violet-400 rounded-lg shadow-md hover:shadow-lg hover:shadow-violet-600/35"
+      >
+        Close
+      </motion.button>
+    </div>
   );
 }
