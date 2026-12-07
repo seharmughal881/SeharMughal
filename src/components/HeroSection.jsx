@@ -1,11 +1,19 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useTypewriter, Cursor } from 'react-simple-typewriter'
 
 // The Spline runtime is ~4 MB of JS; load it in a separate chunk after first paint.
 const Spline = lazy(() => import('@splinetool/react-spline'))
 
+// The 3D scene is heavy (WebGL + ~2 MB of JS). Only large screens with a mouse
+// get it; phones and tablets get a light CSS orb and never download Spline.
+const SHOW_3D_QUERY = '(min-width: 1024px) and (hover: hover) and (pointer: fine)'
+
 const HeroSection = () => {
+  const [show3D] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia(SHOW_3D_QUERY).matches
+  )
+
   // ✅ Typewriter config
   const [text] = useTypewriter({
     words: [
@@ -22,10 +30,10 @@ const HeroSection = () => {
 
   return (
     <section className="h-screen bg-gradient-to-b from-violet-200 to-violet-50 dark:from-violet-900 dark:to-black
-    flex xl:flex-row flex-col-reverse items-center justify-between lg:px-24 px-10 relative overflow-hidden">
+    flex xl:flex-row flex-col-reverse items-center justify-center xl:justify-between lg:px-24 px-6 sm:px-10 relative overflow-hidden">
 
       {/* Left Section */}
-      <div className='z-40 xl:mb-0 mb-[20%]'> 
+      <div className='z-40 w-full xl:w-auto'> 
         <motion.h1 
           initial={{ opacity: 0, y: 80 }}
           animate={{ opacity: 1, y: 0 }}
@@ -78,12 +86,19 @@ I focus on writing clean code, working smoothly with teams, and delivering every
       </div>
 
       {/* Right Section */}
-      <Suspense fallback={null}>
-        <Spline
-          className='absolute xl:right-[-28%] right-0 top-[-20%] lg:top-0'
-          scene="https://prod.spline.design/ZH0N0X5EF3nNQdC1/scene.splinecode"
-        />
-      </Suspense>
+      {show3D ? (
+        <Suspense fallback={null}>
+          <Spline
+            className='absolute xl:right-[-28%] right-0 top-[-20%] lg:top-0'
+            scene="https://prod.spline.design/ZH0N0X5EF3nNQdC1/scene.splinecode"
+          />
+        </Suspense>
+      ) : (
+        <div aria-hidden="true" className='pointer-events-none absolute inset-0 overflow-hidden'>
+          <div className='hero-orb absolute -right-24 top-[8%] h-72 w-72 sm:h-96 sm:w-96 rounded-full bg-gradient-to-br from-violet-500 via-fuchsia-500 to-pink-400 opacity-40 dark:opacity-50 blur-3xl' />
+          <div className='hero-orb hero-orb--slow absolute -left-20 bottom-[10%] h-56 w-56 rounded-full bg-gradient-to-tr from-indigo-500 to-violet-400 opacity-30 dark:opacity-40 blur-3xl' />
+        </div>
+      )}
     </section>
   )
 }

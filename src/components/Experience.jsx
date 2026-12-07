@@ -143,8 +143,8 @@ export default function Experience() {
   const { theme } = useTheme();
   const isDark = theme === "dark";
   return (
-    <div className="text-gray-900 dark:text-white p-10 mt-20">
-      <h1 className="text-6xl font-bold text-left mb-10">
+    <div className="text-gray-900 dark:text-white px-4 py-6 sm:p-10 mt-10 sm:mt-20">
+      <h1 className="text-4xl sm:text-6xl font-bold text-left mb-6 sm:mb-10">
         Work Experience
       </h1>
 

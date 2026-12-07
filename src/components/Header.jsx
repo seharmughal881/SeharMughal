@@ -45,7 +45,7 @@ const Header = () => {
     // stickiness never shifts page content.
     <header
       className={`w-full z-50 top-0 left-0 transition-all duration-300 ${
-        isSticky ? "fixed bg-white/80 dark:bg-nav/80 backdrop-blur-md shadow-md" : "absolute"
+        isSticky ? "fixed bg-white/95 dark:bg-nav/95 lg:bg-white/80 lg:dark:bg-nav/80 lg:backdrop-blur-md shadow-md" : "absolute"
       }`}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 md:h-20">

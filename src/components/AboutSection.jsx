@@ -159,7 +159,7 @@ const AboutSection = () => {
   return (
     <section
       ref={sectionRef}
-      className="min-h-[130vh] relative overflow-hidden bg-gradient-to-b from-violet-50 to-violet-200 dark:from-black dark:to-[#9a74cf50]"
+      className="min-h-screen md:min-h-[130vh] pb-10 relative overflow-hidden bg-gradient-to-b from-violet-50 to-violet-200 dark:from-black dark:to-[#9a74cf50]"
     >
       {/* Stars */}
       <div className="absolute inset-0 overflow-hidden">
@@ -192,9 +192,9 @@ const AboutSection = () => {
       {/* Intro */}
       <div
         ref={introRef}
-        className="mt-16 w-full flex md:flex-row flex-col justify-between lg:px-24 px-9 items-center opacity-0"
+        className="mt-10 sm:mt-16 w-full flex md:flex-row flex-col justify-between lg:px-24 px-6 sm:px-9 items-center opacity-0"
       >
-        <h3 className="text-sm md:text-2xl text-violet-950 dark:text-purple-200 z-50 lg:max-w-[45rem] max-w-[27rem] tracking-wider">
+        <h3 className="text-base md:text-2xl leading-relaxed text-violet-950 dark:text-purple-200 z-50 lg:max-w-[45rem] max-w-[27rem] tracking-wider">
           Hi, I’m Sehar. I am a MERN Stack Developer focused on creating fast,
           powerful, and visually appealing websites. I assist companies in
           building a strong online presence by using clear, effective coding and
@@ -204,14 +204,14 @@ const AboutSection = () => {
         </h3>
 
         <img
-          className="lg:h-[30rem] md:h-[15rem] h-[20rem] mix-blend-multiply dark:mix-blend-lighten mt-8 md:mt-0"
+          className="lg:h-[30rem] md:h-[15rem] h-[16rem] mix-blend-multiply dark:mix-blend-lighten mt-8 md:mt-0"
           src={`${import.meta.env.BASE_URL}images/image.png`}
           alt="Sehar Mughal"
         />
       </div>
 
       {/* Logos marquee - SINGLE TRACK with duplicated logos for perfect seam */}
-      <div className="bg-transparent overflow-hidden h-[100px] w-[90%] mx-auto flex items-center">
+      <div className="bg-transparent overflow-hidden h-[80px] sm:h-[100px] w-[90%] mx-auto flex items-center">
         <div className="relative w-full overflow-hidden">
           {/* single track - duplicate logos inline so gap is consistent across the seam */}
           <div
@@ -223,7 +223,7 @@ const AboutSection = () => {
                 key={idx}
                 src={logo}
                 alt="tech-logo"
-                className="h-16 w-auto object-contain"
+                className="h-12 sm:h-16 w-auto object-contain"
                 loading="lazy"
                 draggable={false}
               />

@@ -56,6 +56,23 @@ html.dark body {
   }
 }
 
+/* Lightweight hero background used instead of the 3D scene on phones/tablets */
+@keyframes hero-orb-float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-24px, 28px, 0) scale(1.08); }
+}
+.hero-orb {
+  animation: hero-orb-float 9s ease-in-out infinite;
+  will-change: transform;
+}
+.hero-orb--slow {
+  animation-duration: 13s;
+  animation-direction: reverse;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-orb { animation: none; }
+}
+
 /* Section styling */
 section {
   position: relative;

@@ -4,7 +4,7 @@ import { fadeIn } from "../utils/motion";
 import jj from "../assets/jj.jpg";
 import medi from "../assets/medi.jpeg";
 import bul from "../assets/bul.jpg";
-import lms from "../assets/lms.png";
+import lms from "../assets/lms.jpg";
 import last from "../assets/last.jpg";
 import p from "../assets/p.jpg";
 import visume from "../assets/visume.jpg";
@@ -110,6 +110,10 @@ const projects = [
 
 const githubIcon = `${import.meta.env.BASE_URL}images/github.png`;
 
+// Tilt/glare follow the mouse; on touch screens they only add work while scrolling.
+const canHover =
+  typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
 function ProjectCard({ index, name, description, tags, image, sourceCodeLink, Link }) {
   const hasLiveLink = Boolean(Link) && Link !== "#";
   return (
@@ -120,17 +124,17 @@ function ProjectCard({ index, name, description, tags, image, sourceCodeLink, Li
       viewport={{ once: true }}
     >
       <Tilt
-        glareEnable
-        tiltEnable
+        glareEnable={canHover}
+        tiltEnable={canHover}
         tiltMaxAngleX={25}
         tiltMaxAngleY={25}
         glarePosition="all"
         glareMaxOpacity={0.45}
-        scale={1.05}
+        scale={canHover ? 1.05 : 1}
         transitionSpeed={450}
-        className="w-full rounded-2xl p-5 sm:w-[300px] shadow-lg hover:shadow-xl transition bg-white shadow-violet-200/60 dark:bg-[#291F38] dark:shadow-black/40"
+        className="w-full rounded-2xl p-4 sm:p-5 sm:w-[300px] shadow-lg hover:shadow-xl transition bg-white shadow-violet-200/60 dark:bg-[#291F38] dark:shadow-black/40"
       >
-        <div className="relative h-[230px] w-full">
+        <div className="relative h-[200px] sm:h-[230px] w-full">
           {hasLiveLink ? (
             <a href={Link} target="_blank" rel="noopener noreferrer" aria-label={`Open ${name} live demo`} className="block h-full w-full">
               <img src={image} alt={name} loading="lazy" className="h-full w-full rounded-2xl object-cover" />
@@ -178,15 +182,15 @@ export default function ProjectsPage() {
   initial="hidden"
   whileInView="show"
   viewport={{ once: true }}
-  className="p-6 max-w-7xl mx-auto my-20"
+  className="px-4 py-6 sm:p-6 max-w-7xl mx-auto my-12 sm:my-20"
 >
   <header className="mb-8">
-    <motion.h2 variants={fadeIn("", "", 0.1, 1)} className="text-6xl font-bold">
+    <motion.h2 variants={fadeIn("", "", 0.1, 1)} className="text-4xl sm:text-6xl font-bold">
       My Projects
     </motion.h2>
   <motion.p
   variants={fadeIn("", "", 0.1, 1)}
-  className="mt-6 max-w-3xl text-[16px] leading-[28px] text-gray-700 bg-white dark:text-gray-200 tracking-wide dark:bg-gradient-to-r dark:from-[#1a1a1a] dark:to-[#0f0f0f] p-5 rounded-xl  shadow-lg hover:shadow-xl transition duration-300"
+  className="mt-6 max-w-3xl text-[15px] sm:text-[16px] leading-[26px] sm:leading-[28px] text-gray-700 bg-white dark:text-gray-200 tracking-wide dark:bg-gradient-to-r dark:from-[#1a1a1a] dark:to-[#0f0f0f] p-5 rounded-xl  shadow-lg hover:shadow-xl transition duration-300"
 >
   Following projects showcase my skills and experience through real-world examples of my work.
   Each project is briefly described with links to code repositories and live demos.
@@ -197,7 +201,7 @@ export default function ProjectsPage() {
 
   </header>
 
-  <div className="mt-6 flex flex-wrap gap-7">
+  <div className="mt-6 flex flex-wrap justify-center sm:justify-start gap-6 sm:gap-7">
     {projects.map((project, index) => (
       <ProjectCard key={`project-${index}`} index={index} {...project} />
     ))}
