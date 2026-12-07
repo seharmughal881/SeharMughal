@@ -2,6 +2,8 @@ import { useRef, useEffect } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+gsap.registerPlugin(ScrollTrigger);
+
 const AboutSection = () => {
   const sectionRef = useRef(null);
   const titleRef = useRef(null);
@@ -10,59 +12,59 @@ const AboutSection = () => {
   const marqueeRef = useRef(null);
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-
-    // Title Animation
-    gsap.fromTo(
-      titleRef.current,
-      { y: 100, opacity: 0 },
-      {
-        y: -10,
-        opacity: 1,
-        duration: 0.8,
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 40%",
-          toggleActions: "play none none reverse",
+    const ctx = gsap.context(() => {
+      // Title Animation
+      gsap.fromTo(
+        titleRef.current,
+        { y: 100, opacity: 0 },
+        {
+          y: -10,
+          opacity: 1,
+          duration: 0.8,
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 40%",
+            toggleActions: "play none none reverse",
+          },
         },
-      }
-    );
+      );
 
-    // Intro Animation
-    gsap.fromTo(
-      introRef.current,
-      { y: 100, opacity: 0, filter: "blur(10px)" },
-      {
-        y: -60,
-        opacity: 1,
-        filter: "blur(0px)",
-        duration: 1.5,
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 40%",
-          toggleActions: "play none none reverse",
+      // Intro Animation
+      gsap.fromTo(
+        introRef.current,
+        { y: 100, opacity: 0, filter: "blur(10px)" },
+        {
+          y: -60,
+          opacity: 1,
+          filter: "blur(0px)",
+          duration: 1.5,
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 40%",
+            toggleActions: "play none none reverse",
+          },
         },
-      }
-    );
+      );
 
-    // Stars Animation
-    starsRef.current.forEach((star, index) => {
-      const direction = index % 2 === 0 ? 1 : -1;
-      const speed = 0.5 + Math.random() * 0.5;
+      // Stars Animation
+      starsRef.current.forEach((star, index) => {
+        const direction = index % 2 === 0 ? 1 : -1;
+        const speed = 0.5 + Math.random() * 0.5;
 
-      gsap.to(star, {
-        x: `${direction * (100 + index * 20)}`,
-        y: `${direction * -500 + index * 10}`,
-        rotation: direction * 360,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: speed,
-        },
+        gsap.to(star, {
+          x: `${direction * (100 + index * 20)}`,
+          y: `${direction * -500 + index * 10}`,
+          rotation: direction * 360,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: speed,
+          },
+        });
       });
-    });
+    }, sectionRef);
 
     // -------------------------
     // NEW: Robust, seamless marquee
@@ -133,12 +135,7 @@ const AboutSection = () => {
         img.removeEventListener("load", onLoad);
         img.removeEventListener("error", onLoad);
       });
-
-      ScrollTrigger.getAll().forEach((trigger) => {
-        if (trigger.vars.trigger === sectionRef.current) {
-          trigger.kill();
-        }
-      });
+      ctx.revert();
     };
   }, []);
 
@@ -199,13 +196,18 @@ const AboutSection = () => {
         className="mt-16 w-full flex md:flex-row flex-col justify-between lg:px-24 px-9 items-center opacity-0"
       >
         <h3 className="text-sm md:text-2xl text-purple-200 z-50 lg:max-w-[45rem] max-w-[27rem] tracking-wider">
-        Hi, I’m Sehar. I am a MERN Stack Developer focused on creating fast, powerful, and visually appealing websites. I assist companies in building a strong online presence by using clear, effective coding and designs that focus on the user experience. I make sure that every project I complete is done carefully, is dependable, and aims to go beyond what my clients expect.
+          Hi, I’m Sehar. I am a MERN Stack Developer focused on creating fast,
+          powerful, and visually appealing websites. I assist companies in
+          building a strong online presence by using clear, effective coding and
+          designs that focus on the user experience. I make sure that every
+          project I complete is done carefully, is dependable, and aims to go
+          beyond what my clients expect.
         </h3>
 
         <img
           className="lg:h-[30rem] md:h-[15rem] h-[20rem] mix-blend-lighten mt-8 md:mt-0"
-          src="/images/image.png"
-          alt="me"
+          src={`${import.meta.env.BASE_URL}images/image.png`}
+          alt="Sehar Mughal"
         />
       </div>
 
@@ -235,5 +237,3 @@ const AboutSection = () => {
 };
 
 export default AboutSection;
-
-

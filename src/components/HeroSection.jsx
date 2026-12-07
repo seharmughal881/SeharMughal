@@ -1,6 +1,9 @@
+import { lazy, Suspense } from 'react'
 import { motion } from 'framer-motion'
-import Spline from "@splinetool/react-spline"
 import { useTypewriter, Cursor } from 'react-simple-typewriter'
+
+// The Spline runtime is ~4 MB of JS; load it in a separate chunk after first paint.
+const Spline = lazy(() => import('@splinetool/react-spline'))
 
 const HeroSection = () => {
   // ✅ Typewriter config
@@ -63,7 +66,7 @@ const HeroSection = () => {
             delay: 1.8,
             duration: 1.5
           }}
-          className='text-xl md:text-1xl lg:text-2xl text-purple-200 max-w-2xl'
+          className='text-xl lg:text-2xl text-purple-200 max-w-2xl'
         >
           {/* I deliver robust, production-ready websites and web apps with speed and precision.
           Every project is backed by clean code, clear communication, and a commitment to getting it done, on time everytime. */}
@@ -75,10 +78,12 @@ I focus on writing clean code, working smoothly with teams, and delivering every
       </div>
 
       {/* Right Section */}
-      <Spline 
-        className='absolute xl:right-[-28%] right-0 top-[-20%] lg:top-0'  
-        scene="https://prod.spline.design/ZH0N0X5EF3nNQdC1/scene.splinecode" 
-      />
+      <Suspense fallback={null}>
+        <Spline
+          className='absolute xl:right-[-28%] right-0 top-[-20%] lg:top-0'
+          scene="https://prod.spline.design/ZH0N0X5EF3nNQdC1/scene.splinecode"
+        />
+      </Suspense>
     </section>
   )
 }

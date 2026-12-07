@@ -1,47 +1,64 @@
-import React from "react";
 import {
   VerticalTimeline,
   VerticalTimelineElement,
 } from "react-vertical-timeline-component";
 import "react-vertical-timeline-component/style.min.css";
 
-// Example icons (replace these with your own imports)
-// import meta from "../assets/meta.png";
-// import shopify from "../assets/shopify.png";
-// import tesla from "../assets/tesla.png";
-import heap from "../assets/heapware-logo.webp";
+import heapware from "../assets/heapware-logo.webp";
+import codlinx from "../assets/codlinx-icon.png";
+import ideoversity from "../assets/ideoversity-logo.png";
+import musasoft from "../assets/musasoft-icon.jpg";
 
 // ========== Experience Data ==========
+// Newest first (by start date). Source: LinkedIn profile.
+// `icon` is optional: companies without a logo show their initials.
+// `iconClass` overrides how the logo sits inside the timeline circle.
 const experiences = [
+  {
+    title: "Full Stack Software Engineer",
+    companyName: "Codlinx",
+    meta: "Full-time · On-site · Lahore",
+    icon: codlinx,
+    iconClass: "h-full w-full rounded-full object-cover",
+    iconBg: "#5BC4B4",
+    date: "May 2026 - Present",
+    points: [
+      "Building full-stack web applications with React.js and Next.js.",
+    ],
+  },
   {
     title: "Full Stack Developer",
     companyName: "Musa Soft Services",
-    icon: heap,
-    iconBg: "#383E56",
-    date: "Dec 2024 - Present",
+    meta: "Full-time · On-site · Arfa Tower, Lahore",
+    icon: musasoft,
+    iconClass: "h-[70%] w-[70%] object-contain",
+    iconBg: "#FFFFFF",
+    date: "Dec 2025 - Feb 2026",
     points: [
       "Architected and developed full-stack applications using React.js/Next.js (frontend), Node.js/Express (backend), and MongoDB (database).",
-      "Onsite position at Arfa Tower, Lahore",
     ],
   },
   {
-    title: "Instructor of MERN Stack Developer",
-    companyName: "Ideoversity",
-    icon: heap,
-    iconBg: "#E6DEDD",
-    date: "Jul 2023 - Sep 2024",
+    title: "MERN & Full Stack Development Instructor",
+    companyName: "Ideoversity Training Institute",
+    meta: "Part-time · On-site · Wapda Town, Lahore",
+    icon: ideoversity,
+    iconClass: "w-[88%] object-contain",
+    iconBg: "#FFFFFF",
+    date: "Nov 2024 - Present",
     points: [
-      "Delivering comprehensive training in MongoDB, Express.js, React.js, and Node.js.",
-      "Covering RESTful APIs, authentication (JWT), database design, and deployment.",
-      "Located in Wapda Town, Lahore",
+      "MERN Instructor since Nov 2024; also Full Stack Development Instructor since Sep 2025.",
+      "Deliver comprehensive training in MongoDB, Express.js, React.js, and Node.js.",
+      "Cover RESTful APIs, authentication (JWT), database design, and deployment.",
     ],
   },
   {
-    title: "MERN Stack Developer",
-    companyName: "Heapware",
-    icon: heap,
+    title: "Full Stack Developer",
+    companyName: "Heapware Technologies",
+    meta: "Full-time · On-site · Lahore",
+    icon: heapware,
     iconBg: "#383E56",
-    date: "Jan 2023 - Jun 2023",
+    date: "Jul 2024 - Nov 2025",
     points: [
       "Designed and implemented RESTful APIs and endpoints with Express.js enabling efficient data communication between services.",
       "Error handling, authentication (JWT), and role-based access control (RBAC) in Node.js backend, enhancing app security.",
@@ -50,26 +67,23 @@ const experiences = [
       "Mentored junior developers on full-stack best practices, code structure.",
     ],
   },
-  // {
-  //   title: "Full Stack Developer",
-  //   companyName: "Meta",
-  //   // icon: meta,
-  //   iconBg: "#E6DEDD",
-  //   date: "Jan 2023 - Present",
-  //   points: [
-  //     "Developing full-stack web applications using React, Node.js, and MongoDB.",
-  //     "Designing RESTful APIs and integrating frontend with backend.",
-  //     "Collaborating with teams in agile sprints.",
-  //     "Implementing authentication, optimization, and testing.",
-  //   ],
-  // },
 ];
+
+const initials = (name) =>
+  name
+    .split(/\s+/)
+    .filter((w) => /^[A-Za-z]/.test(w))
+    .slice(0, 2)
+    .map((w) => w[0].toUpperCase())
+    .join("");
 
 // ========== Experience Card Component ==========
 const ExperienceCard = ({
   title,
   companyName,
+  meta,
   icon,
+  iconClass,
   iconBg,
   date,
   points,
@@ -89,19 +103,22 @@ const ExperienceCard = ({
             <img
               src={icon}
               alt={companyName}
-              className="h-[60%] w-[60%] object-contain"
+              className={iconClass || "h-[60%] w-[60%] object-contain"}
             />
           ) : (
-            <span className="text-white text-xs">No Icon</span>
+            <span className="text-white font-bold text-lg" aria-label={companyName}>
+              {initials(companyName)}
+            </span>
           )}
         </div>
       }
     >
       <div>
         <h3 className="text-[20px] font-bold text-white">{title}</h3>
-        <p className="text-secondary text-[14px] font-semibold m-0">
+        <p className="text-purple-200 text-[14px] font-semibold m-0">
           {companyName}
         </p>
+        {meta && <div className="text-gray-400 text-[13px] mt-1">{meta}</div>}
       </div>
 
       <ul className="ml-5 mt-5 list-disc space-y-2">
@@ -121,7 +138,7 @@ const ExperienceCard = ({
 // ========== Main Experience Component ==========
 export default function Experience() {
   return (
-    <div id="experience"  className="text-white p-10 mt-20">
+    <div className="text-white p-10 mt-20">
       <h1 className="text-6xl font-bold text-left mb-10">
         Work Experience
       </h1>

@@ -1,12 +1,48 @@
-# React + Vite
+# Sehar Mughal — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio built with React 18, Vite, Tailwind CSS, GSAP (ScrollTrigger), Framer Motion and a Spline 3D hero scene. The contact form sends email through EmailJS.
 
-Currently, two official plugins are available:
+## Setup
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+cp .env.example .env   # then fill in your EmailJS IDs
+npm run dev
+```
 
-## Expanding the ESLint configuration
+### Environment variables
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Variable | Where to find it |
+| --- | --- |
+| `VITE_EMAILJS_SERVICE_ID` | EmailJS dashboard → Email Services |
+| `VITE_EMAILJS_TEMPLATE_ID` | EmailJS dashboard → Email Templates |
+| `VITE_EMAILJS_PUBLIC_KEY` | EmailJS dashboard → Account → API keys |
+
+The public key ships to the browser by design. In the EmailJS dashboard, restrict allowed origins to your site's domain and enable rate limiting to prevent abuse.
+
+## Scripts
+
+- `npm run dev`: start the dev server
+- `npm run build`: production build into `dist/`
+- `npm run preview`: serve the production build locally
+- `npm run lint`: run ESLint
+- `npm run deploy`: build and publish `dist/` to GitHub Pages
+
+`vite.config.js` uses `base: './'`, so the build works from any sub-path (for example `username.github.io/repo/`). Files in `public/` must be referenced with `import.meta.env.BASE_URL`, not a leading `/`.
+
+## Structure
+
+```
+src/
+  App.jsx                 page layout and section anchors
+  components/
+    Header.jsx            nav, mobile menu, "Hire Me"
+    HeroSection.jsx       typewriter headline and lazy-loaded Spline scene
+    AboutSection.jsx      intro, parallax stars, tech logo marquee
+    Experience.jsx        work timeline (edit the `experiences` array)
+    Project.jsx           project cards (edit the `projects` array)
+    ContactSection.jsx    pinned scroll animation with contact CTA
+    ContactModal.jsx      shared EmailJS contact form
+    Footer.jsx, ProgressBar.jsx, customCursor.jsx
+  utils/motion.js         Framer Motion variants
+```

@@ -1,17 +1,30 @@
-import React from "react";
-
 import Tilt from "react-parallax-tilt";
 import { motion } from "framer-motion";
 import { fadeIn } from "../utils/motion";
-import jj from "../assets/jj.png";
+import jj from "../assets/jj.jpg";
 import medi from "../assets/medi.jpeg";
-import bul from "../assets/bul.png";
+import bul from "../assets/bul.jpg";
 import lms from "../assets/lms.png";
-import last from "../assets/last.png";
-import p from "../assets/p.png";
+import last from "../assets/last.jpg";
+import p from "../assets/p.jpg";
+import visume from "../assets/visume.jpg";
 // Data (JSX / plain JavaScript version of your TProject[])
+// Shown in this order. `sourceCodeLink` is optional (omit it for private/client code);
+// a `Link` of "#" means there is no live demo yet.
 const projects = [
- 
+  {
+    name: "Visumé",
+    description:
+      "Video-first hiring platform: candidates record short video intros, and employers search, shortlist and hire from them. I work across the full stack: Rails API and web dashboard, the iOS/Android app, and Stripe subscription plans.",
+    tags: [
+      { name: "rails", color: "pink-text-gradient" },
+      { name: "react-native", color: "blue-text-gradient" },
+      { name: "postgresql", color: "green-text-gradient" },
+      { name: "stripe", color: "blue-text-gradient" },
+    ],
+    image: visume,
+    Link: "https://visumejobs.com/",
+  },
   {
     name: "Medical Website",
     description: "A complete healthcare website built with Next.js, Tailwind CSS, and MongoDB. It lets users book appointments, manage data, and enjoy a smooth experience on any device.",
@@ -68,9 +81,9 @@ const projects = [
   {
     name: "Portfolio Website",
     description:
-"A sleek, modern, and fully responsive personal portfolio built with Next.js and Tailwind CSS. It showcases my projects, skills, and experience in a clean and interactive way.",
+"A sleek, modern, and fully responsive personal portfolio built with React, Vite, GSAP and Tailwind CSS. It showcases my projects, skills, and experience in a clean and interactive way.",
     tags: [
-      { name: "nextjs", color: "blue-text-gradient" },
+      { name: "react", color: "blue-text-gradient" },
       // { name: "supabase", color: "green-text-gradient" },
       { name: "tailwind css", color: "pink-text-gradient" },
     ],
@@ -95,10 +108,13 @@ const projects = [
 
 // Small reusable ProjectCard component (JSX)
 
-function ProjectCard({ index, name, description, tags, image, sourceCodeLink ,Link}) {
+const githubIcon = `${import.meta.env.BASE_URL}images/github.png`;
+
+function ProjectCard({ index, name, description, tags, image, sourceCodeLink, Link }) {
+  const hasLiveLink = Boolean(Link) && Link !== "#";
   return (
     <motion.div
-      variants={fadeIn("up", "spring", index * 0.5, 0.75)}
+      variants={fadeIn("up", "spring", (index % 3) * 0.2, 0.75)}
       initial="hidden"
       whileInView="show"
       viewport={{ once: true }}
@@ -112,38 +128,31 @@ function ProjectCard({ index, name, description, tags, image, sourceCodeLink ,Li
         glareMaxOpacity={0.45}
         scale={1.05}
         transitionSpeed={450}
-        className="bg-tertiary w-full rounded-2xl p-5 sm:w-[300px] shadow-lg hover:shadow-xl transition"
+        className="w-full rounded-2xl p-5 sm:w-[300px] shadow-lg hover:shadow-xl transition"
         style={{ backgroundColor: "#291F38" }}
-
       >
-  
- <div
- className="relative h-[230px] w-full  cursor-pointer"
-  onClick={() => window.open(Link, "_blank")}
-  >
-     <img
-       src={image} 
-    alt={name}
-    className="h-full w-full rounded-2xl object-cover"
-                />
+        <div className="relative h-[230px] w-full">
+          {hasLiveLink ? (
+            <a href={Link} target="_blank" rel="noopener noreferrer" aria-label={`Open ${name} live demo`} className="block h-full w-full">
+              <img src={image} alt={name} loading="lazy" className="h-full w-full rounded-2xl object-cover" />
+            </a>
+          ) : (
+            <img src={image} alt={name} loading="lazy" className="h-full w-full rounded-2xl object-cover" />
+          )}
 
-
-
-           <div className="card-img_hover absolute inset-0 m-3 flex justify-end">
-              <div
-                onClick={() => window.open(sourceCodeLink, "_blank")}
-                className="black-gradient flex h-10 w-10 cursor-pointer items-center justify-center rounded-full"
-              >
-                <img
-              src="/images/github.png"
-              // src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxFGpZnJNxyBhEiG30YadL3pIeBhuwEF_UfF8YtbQrGY95JFXQbZzNNf8eLKVIrMUaLiA&usqp=CAU"
-                  alt="github"
-                  className="h-1/2 w-1/2 object-contain"
-                />
-              </div>
-            </div>
-        </div>    
-
+          {/* Sibling (not nested) link so clicking it never also triggers the card link */}
+          {sourceCodeLink && (
+            <a
+              href={sourceCodeLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${name} source code on GitHub`}
+              className="absolute top-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-black/70 hover:bg-black transition-colors"
+            >
+              <img src={githubIcon} alt="" className="h-1/2 w-1/2 object-contain" />
+            </a>
+          )}
+        </div>
 
         <div className="mt-5">
           <h3 className="text-xl font-bold text-white">{name}</h3>

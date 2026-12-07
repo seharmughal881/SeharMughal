@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { MotionConfig } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -11,20 +12,22 @@ import Project from "./components/Project";
 import ContactSection from "./components/ContactSection";
 import Footer from "./components/Footer";
 import ProgressBar from "./components/ProgressBar";
-import LogosSection from "./components/logo";
 import Experience from "./components/Experience";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-    ScrollTrigger.refresh();
-    return () => {
-      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-    };
+    // Each component cleans up its own animations; here we only recalculate
+    // trigger positions once images/fonts have loaded and changed the layout.
+    const refresh = () => ScrollTrigger.refresh();
+    if (document.readyState === "complete") refresh();
+    else window.addEventListener("load", refresh);
+    return () => window.removeEventListener("load", refresh);
   }, []);
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Header />
       <div id="home">
         <HeroSection />
@@ -32,12 +35,10 @@ export default function App() {
       <CustomCursor />
       <div id="about">
         <AboutSection />
-         
       </div>
       <div id="experience">
         <Experience />
       </div>
-      
       <div id="projects">
         <Project />
       </div>
@@ -46,8 +47,6 @@ export default function App() {
       </div>
       <Footer />
       <ProgressBar />
-
-      
-    </>
+    </MotionConfig>
   );
 }
